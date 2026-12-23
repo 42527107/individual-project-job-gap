@@ -4,34 +4,34 @@ from html import escape
 
 import plotly.graph_objects as go
 
-# 参考 dataviz 默认调色板（按固定顺序使用）
-BLUE = "#257de0"
-ORANGE = "#f47230"
-AQUA = "#00b894"
-YELLOW = "#f2a600"
-MAGENTA = "#ee7fac"
-GREEN = "#008a17"
-VIOLET = "#6a4ce2"
-RED = "#ec4647"
+# 靛紫极光渐变主题调色板（按固定顺序使用）
+BLUE = "#6c5ce7"       # 主色：靛紫
+ORANGE = "#ff7a6b"     # 点缀：珊瑚
+AQUA = "#00c2a8"       # 青绿
+YELLOW = "#f5a623"     # 琥珀
+MAGENTA = "#e879b9"    # 品红
+GREEN = "#10b981"      # 翠绿
+VIOLET = "#8b5cf6"     # 亮紫
+RED = "#ef4444"        # 警示红
 PALETTE = [BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED]
 
-INK = "#191919"
-MUTED = "#666666"
-GRID = "#e7e7e7"
-AXIS = "#c2c2c2"
+INK = "#1e1b3a"        # 深靛墨色
+MUTED = "#6b6880"      # 柔紫灰
+GRID = "#eceaf5"
+AXIS = "#cfcbe0"
 SURFACE = "#ffffff"
 
-# 蓝色单色顺序色阶（100 -> 700）
+# 靛紫单色顺序色阶（浅薰衣草 -> 深靛紫）
 BLUE_RAMP = [
-    "#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced",
-    "#338ced", "#257de0", "#2370cd", "#1b64be", "#1757ac", "#0f4a96", "#0e3d7e",
+    "#f1edff", "#e6dfff", "#d8cdff", "#c7b6fc", "#b49df8", "#9f82f2", "#8a68ec", "#7555e4",
+    "#6244d3", "#5236bf", "#432ba8", "#35218d", "#281970",
 ]
 BLUE_SCALE = [[i / (len(BLUE_RAMP) - 1), c] for i, c in enumerate(BLUE_RAMP)]
-# 热力图用较短色阶（浅 -> 中蓝），保证深色文字在色块上可读；
+# 热力图用较短色阶（浅 -> 中紫），保证深色文字在色块上可读；
 # 必须重新归一化到 0–1，否则 plotly.js 会回退到默认红蓝色阶。
 BLUE_SCALE_TEXT = [[p / BLUE_SCALE[7][0], c] for p, c in BLUE_SCALE[:8]]
 
-STATUS_COLOR = {"good": "#0aac23", "warning": "#f2a600", "critical": "#dc3c3d"}
+STATUS_COLOR = {"good": "#10b981", "warning": "#f5a623", "critical": "#e5484d"}
 STATUS_ICON = {"good": "✅", "warning": "⚠️", "critical": "⛔"}
 
 PLOTLY_CONFIG = {"displayModeBar": False, "locale": "zh-CN"}
